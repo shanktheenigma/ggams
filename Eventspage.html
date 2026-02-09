@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | GAMS</title>
+    <link rel="icon" type="image/png" href="logofortab.png">
+    <link rel="apple-touch-icon" href="logofortab.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #072c43;
+            --secondary: #072c43;
+            --accent: #072c43;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8fafd;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 100px; /* Added padding for fixed header */
+        }
+
+        /* FIXED HEADER */
+        .dashboard-header {
+            background: linear-gradient(145deg, var(--primary) 0%, #0a4266 100%);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed; /* Changed to fixed */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 100px;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-left h1 i {
+            color: var(--accent);
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .date-info {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* MAIN LAYOUT */
+        .dashboard-container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* FIXED SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 25px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--light-gray);
+            position: fixed; /* Changed to fixed */
+            top: 100px; /* Position below fixed header */
+            left: 0;
+            height: calc(100vh - 100px); /* Full height minus header */
+            overflow-y: auto; /* Allow sidebar to scroll if content is too long */
+            z-index: 999;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            margin-left: 250px; /* Added margin for fixed sidebar */
+            overflow-y: auto;
+            min-height: calc(100vh - 100px); /* Adjust for fixed header */
+        }
+
+        /* SIDEBAR */
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .sidebar-logo img {
+            width: 180px;
+            max-width: 100%;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--light);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--light);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-nav i {
+            width: 24px;
+            text-align: center;
+        }
+
+        /* DASHBOARD SECTIONS */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .view-all {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* PLUS SIGN BUTTON */
+        .add-event-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(10, 88, 255, 0.2);
+        }
+
+        .add-event-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(10, 88, 255, 0.3);
+        }
+
+        /* CARDS */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upcoming {
+            background: rgba(40, 167, 69, 0.15);
+            color: var(--success);
+        }
+
+        .upcoming:hover {
+            background: var(--success);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .registered {
+            background: rgba(10, 88, 255, 0.15);
+            color: var(--secondary);
+        }
+
+        .live {
+            background: rgba(220, 53, 69, 0.15);
+            color: var(--danger);
+        }
+
+        .completed {
+            background: rgba(108, 117, 125, 0.15);
+            color: var(--gray);
+        }
+
+        /* NEW: Pending badge for admin review */
+        .pending {
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--warning);
+        }
+
+        .pending:hover {
+            background: var(--warning);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .event-details {
+            margin-bottom: 15px;
+        }
+
+        .event-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .event-info i {
+            width: 16px;
+            color: var(--secondary);
+        }
+
+        .event-summary {
+            font-size: 14px;
+            color: var(--dark);
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        /* HIGHLIGHT CARD */
+        .highlight-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #0a4266 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(7, 44, 67, 0.2);
+        }
+
+        .highlight-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .match-score {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 4px solid var(--accent);
+            padding-left: 20px;
+            margin: 20px 0;
+            opacity: 0.9;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #3a7bff;
+        }
+
+        /* EVENT MANAGEMENT FORM (MODAL) */
+        .event-management-modal,
+        .registration-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001; /* Above header and sidebar */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .event-management-form,
+        .registration-form {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--light-gray);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .form-label i {
+            margin-right: 8px;
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .form-label.required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(77, 138, 255, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+            border: 1px solid var(--gray);
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d9e6;
+        }
+
+        /* Event Type Select with dropdown arrow */
+        .event-type-select-wrapper {
+            position: relative;
+        }
+
+        .event-type-select-wrapper::after {
+            content: "▼";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            pointer-events: none;
+        }
+
+        /* Time inputs container */
+        .time-inputs-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .time-input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .time-input-group label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Confirmation Modal Styling */
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1002;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirmation-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .confirmation-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-icon {
+            width: 60px;
+            height: 60px;
+            background: #fff3cd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 28px;
+            color: #ff9800;
+        }
+
+        .confirmation-title {
+            color: #072c43;
+            margin-bottom: 10px;
+        }
+
+        .confirmation-body {
+            margin-bottom: 25px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .event-details-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .review-process-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+        }
+
+        .notification-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #0a4266;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .confirmation-btn {
+            background: #072c43;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .confirmation-btn:hover {
+            background: #0a4266;
+        }
+
+        .sport-selection {
+            margin-top: 10px;
+        }
+
+        .sport-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .sport-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sport-option:hover {
+            background: rgba(10, 88, 255, 0.05);
+            border-color: var(--secondary);
+        }
+
+        .sport-option.selected {
+            background: rgba(10, 88, 255, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .sport-option input[type="radio"] {
+            margin: 0;
+        }
+
+        .registration-success {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        .dashboard-footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 0 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section h3 i {
+            font-size: 16px;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 15px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .quick-links ul {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 12px;
+        }
+
+        .quick-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .quick-links i {
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+            padding-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                position: static;
+                height: auto;
+                top: auto;
+                left: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                margin-top: 0;
+            }
+            
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .sidebar-nav a {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 10px 15px;
+            }
+            
+            .sidebar-nav a:hover,
+            .sidebar-nav a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--secondary);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .sport-options {
+                grid-template-columns: 1fr;
+            }
+
+            .time-inputs-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px; /* Adjust for smaller header on mobile */
+            }
+            
+            .dashboard-header {
+                padding: 20px;
+                height: 80px; /* Smaller header on mobile */
+            }
+            
+            .welcome-text {
+                font-size: 16px;
+                margin-bottom: 3px;
+            }
+            
+            .date-info {
+                font-size: 12px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .event-management-form,
+            .registration-form {
+                width: 95%;
+                padding: 20px;
+            }
+
+            .confirmation-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                padding: 0 15px;
+            }
+            
+            .dashboard-header {
+                height: 70px; /* Even smaller on very small screens */
+                padding: 10px 15px;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+
+            .confirmation-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <p class="welcome-text">Welcome back! Here's what's happening around campus today. Stay connected, stay active, and never miss an event.</p>
+        <div class="date-info">
+            <span><i class="far fa-clock"></i> Today: <span id="current-date">Loading...</span></span>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="dashboard-container">
+    <!-- FIXED SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <img src="gams.jpg" alt="GAMS Logo">
+        </div>
+        
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="Eventspage.html" class="active">Events</a></li>
+                <li><a href="Clubspage.html">Clubs & Societies</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="Feedbackpage.html">Feedback</a></li>
+                <li><a href="Q&A.html">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT (Scrollable) -->
+    <main class="main-content">
+        
+        <!-- REGISTERED EVENTS SECTION -->
+        <div class="section-header">
+            <h2 class="section-title">Your Registered Events</h2>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Tech Innovation Workshop</h3>
+                    <span class="status-badge upcoming">Upcoming</span>
+                </div>
+                <div class="event-details">
+                    <div class="event-info"><i class="far fa-clock"></i> March 12, 2026 | 10:00 AM - 4:00 PM</div>
+                    <div class="event-info"><i class="fas fa-map-marker-alt"></i> Main Auditorium</div>
+                    <div class="event-info"><i class="fas fa-envelope"></i> techclub@university.edu</div>
+                </div>
+                <p class="event-summary">A hands-on workshop exploring emerging technologies such as artificial intelligence, cloud computing, and IoT.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Career Development Seminar</h3>
+                    <span class="status-badge registered">Registered</span>
+                </div>
+                <div class="event-details">
+                    <div class="event-info"><i class="far fa-clock"></i> February 28, 2026 | 2:00 PM - 5:00 PM</div>
+                    <div class="event-info"><i class="fas fa-map-marker-alt"></i> Conference Hall</div>
+                    <div class="event-info"><i class="fas fa-envelope"></i> careerservices@university.edu</div>
+                </div>
+                <p class="event-summary">A professional seminar focused on CV writing, interview skills, and career planning for students.</p>
+            </div>
+        </div>
+        
+        <!-- RECENT HIGHLIGHTS SECTION -->
+        <div class="section-header">
+            <h2 class="section-title">Recent Highlights</h2>
+        </div>
+        
+        <div class="highlight-card">
+            <h3 class="highlight-title"><i class="fas fa-trophy"></i> Annual Sports Day Success!</h3>
+            
+            <div class="match-score">
+                <div class="team"><i class="fas fa-university"></i> IT Dept</div>
+                <div>3 | 2</div>
+                <div class="team">Business Dept <i class="fas fa-university"></i></div>
+            </div>
+            
+            <p>The Annual Sports Day was a huge success with over 500 students participating in various events. IT Department won the overall championship after a thrilling final match.</p>
+            
+            <div class="quote">
+                "The energy and sportsmanship shown by all participants was incredible. This is what campus spirit is all about!"
+                <div class="quote-author">— Sports Coordinator, Dr. Sarah Johnson</div>
+            </div>
+        </div>
+        
+        <!-- HAPPENING NOW SECTION -->
+        <div class="section-header">
+            <h2 class="section-title">Happening Now</h2>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">IT & Technology Showcase</h3>
+            </div>
+            <div class="event-details">
+                <div class="event-info"><i class="fas fa-map-marker-alt"></i> University Tech Lab</div>
+                <div class="event-info"><i class="far fa-clock"></i> Today: 9:00 AM – 4:00 PM</div>
+                <div class="event-info"><i class="fas fa-envelope"></i> itshowcase@university.edu</div>
+            </div>
+            
+            <p><strong>Featured Projects:</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px; margin-bottom: 15px;">
+                <li>Software & App Development Projects</li>
+                <li>AI, Data Analytics & Cybersecurity Demos</li>
+                <li>Web, UI/UX & System Design Showcases</li>
+            </ul>
+            
+            <p style="background: #ffebee; padding: 12px; border-radius: 8px; border-left: 4px solid var(--danger);">
+                <strong>Last Chance:</strong> Explore innovative IT solutions, get inspired by real student projects, and connect with fellow tech enthusiasts before it ends today!
+            </p>
+        </div>
+
+        <br>
+        
+        <!-- UPCOMING EVENTS SECTION -->
+        <div class="section-header">
+            <h2 class="section-title">Upcoming Events</h2>
+            <button class="add-event-btn" id="addEventBtn">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">BizStrategy Day</h3>
+                    <span class="status-badge upcoming register-now-btn" data-event="BizStrategy Day">Register Now</span>
+                </div>
+                <div class="event-details">
+                    <div class="event-info"><i class="far fa-calendar"></i> March 2, 2026</div>
+                    <div class="event-info"><i class="far fa-clock"></i> 10:00 AM – 3:00 PM</div>
+                    <div class="event-info"><i class="fas fa-map-marker-alt"></i> University Conference Hall</div>
+                    <div class="event-info"><i class="fas fa-envelope"></i> businessclub@university.edu</div>
+                </div>
+                <p class="event-summary">A competitive event where Business students collaborate in teams to analyze real-world business cases and present strategic solutions.</p>
+                <p><strong>Why Join?</strong> Build strategic thinking skills, gain teamwork experience, earn certificates, and boost your CV.</p>
+                <p style="margin-top: 10px; font-size: 14px; color: var(--danger);">
+                    <i class="fas fa-clock"></i> <strong>Deadline:</strong> February 27, 2026
+                </p>
+                <a href="#" class="register-now-link" data-event="BizStrategy Day" style="display: inline-block; margin-top: 15px; color: var(--secondary); font-weight: 600;">
+                    <i class="fas fa-link"></i> Register via GAMS Portal
+                </a>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">IT & Coding Club Hackathon</h3>
+                    <span class="status-badge registered">New</span>
+                </div>
+                <div class="event-details">
+                    <div class="event-info"><i class="far fa-calendar"></i> April 5-6, 2026</div>
+                    <div class="event-info"><i class="far fa-clock"></i> 24-Hour Event</div>
+                    <div class="event-info"><i class="fas fa-map-marker-alt"></i> Computer Science Building</div>
+                    <div class="event-info"><i class="fas fa-envelope"></i> codingclub@university.edu</div>
+                </div>
+                <p class="event-summary">A 24-hour coding competition to solve real-world problems using technology. Open to all skill levels.</p>
+                <p><strong>Prizes:</strong> Cash prizes, internships, and certification opportunities for winners.</p>
+                <p><strong>Theme:</strong> "Technology for Sustainable Development"</p>
+            </div>
+        </div>
+        
+    </main>
+</div>
+
+<!-- EVENT MANAGEMENT MODAL -->
+<div class="event-management-modal" id="eventModal">
+    <div class="event-management-form">
+        <div class="modal-header">
+            <h3 class="modal-title">Create New Event</h3>
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+        
+        <form id="eventCreationForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label required">Event Title</label>
+                    <input type="text" class="form-input" id="eventTitle" placeholder="Enter event title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Event Type</label>
+                    <div class="event-type-select-wrapper">
+                        <select class="form-select" id="eventType" required>
+                            <option value="">Select event type</option>
+                            <option value="academic">Academic</option>
+                            <option value="sports">Sports</option>
+                            <option value="social">Social</option>
+                            <option value="career">Career</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="conference">Conference</option>
+                            <option value="competition">Competition</option>
+                            <option value="cultural">Cultural</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label required">Description</label>
+                <textarea class="form-textarea" id="eventDescription" placeholder="Enter event description" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label required">Date</label>
+                <input type="date" class="form-input" id="eventDate" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label required">Time</label>
+                <div class="time-inputs-container">
+                    <div class="time-input-group">
+                        <label>Start Time</label>
+                        <input type="time" class="form-input" id="startTime" required>
+                    </div>
+                    <div class="time-input-group">
+                        <label>End Time</label>
+                        <input type="time" class="form-input" id="endTime" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label required">Venue</label>
+                    <input type="text" class="form-input" id="eventVenue" placeholder="Enter venue location" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required"> Organizer (Club / Department)</label>
+                    <div class="event-type-select-wrapper">
+                        <select class="form-select" id="eventOrganizer" required>
+                            <option value="">Select organizer</option>
+                            <option value="sports-club">Sports Club</option>
+                            <option value="cs-dept">Computer Science Department</option>
+                            <option value="arts-club">Arts & Culture Club</option>
+                            <option value="business-club">Business Club</option>
+                            <option value="student-council">Student Council</option>
+                            <option value="career-services">Career Services</option>
+                            <option value="academic-dept">Academic Department</option>
+                            <option value="student-union">Student Union</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label required">Organizer Email</label>
+                <input type="email" class="form-input" id="organizerEmail" placeholder="Enter organizer email address" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label required">Max Participants</label>
+                    <input type="number" class="form-input" id="maxParticipants" placeholder="0" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Registration Deadline</label>
+                    <input type="datetime-local" class="form-input" id="registrationDeadline" required>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Submit for Review
+                </button>
+                <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+        <div class="confirmation-header">
+            
+            <h3 class="confirmation-title">Event Submitted for Review!</h3>
+        </div>
+        
+        <div class="confirmation-body" id="confirmationBody">
+            <!-- Content will be inserted here -->
+        </div>
+        
+        <div class="confirmation-actions">
+            <button class="confirmation-btn" id="understoodBtn">
+                <i class="fas fa-check"></i> Understood
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- REGISTRATION MODAL -->
+<div class="registration-modal" id="registrationModal">
+    <div class="registration-form">
+        <div class="modal-header">
+            <h3 class="modal-title">Register for <span id="eventName"></span></h3>
+            <button class="close-modal" id="closeRegistrationModal">&times;</button>
+        </div>
+        
+        <form id="registrationForm">
+            <div id="registrationFormContent">
+                <div class="form-group">
+                    <label class="form-label required">Full Name</label>
+                    <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required">Email Address</label>
+                        <input type="email" class="form-input" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Student ID</label>
+                        <input type="text" class="form-input" id="studentId" placeholder="Enter your student ID" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required">Phone Number</label>
+                        <input type="tel" class="form-input" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Department</label>
+                        <div class="event-type-select-wrapper">
+                            <select class="form-select" id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="GED">GED</option>
+                                <option value="IGCSE">IGCSE</option>
+                                <option value="Foundation">Foundation</option>
+                                <option value="IT">IT</option>
+                                <option value="Business">Business</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Arts">Arts</option>
+                                <option value="Science">Science</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">Sport Selection (Select one or more)</label>
+                    <div class="sport-options">
+                        <label class="sport-option">
+                            <input type="checkbox" name="sport" value="athletics">
+                            <span>Athletics (Track & Field)</span>
+                        </label>
+                        <label class="sport-option">
+                            <input type="checkbox" name="sport" value="football">
+                            <span>Football</span>
+                        </label>
+                        <label class="sport-option">
+                            <input type="checkbox" name="sport" value="basketball">
+                            <span>Basketball</span>
+                        </label>
+                        <label class="sport-option">
+                            <input type="checkbox" name="sport" value="badminton">
+                            <span>Badminton</span>
+                        </label>
+                        <label class="sport-option">
+                            <input type="checkbox" name="sport" value="table-tennis">
+                            <span>Table Tennis</span>
+                        </label>
+                        <label class="sport-option">
+                            <input type="checkbox" name="sport" value="chess">
+                            <span>Chess</span>
+                        </label>
+                    </div>
+                    <small style="color: var(--gray); display: block; margin-top: 5px;">You can participate in multiple sports</small>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Medical Information</label>
+                    <textarea class="form-textarea" id="medicalInfo" placeholder="Any medical conditions or allergies we should know about? (Optional)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Additional Notes</label>
+                    <textarea class="form-textarea" id="additionalNotes" placeholder="Any special requests or additional information? (Optional)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" required style="margin-top: 3px;">
+                        <span>I agree to the <a href="#" style="color: var(--secondary);">Terms and Conditions</a> and understand that participation in sports activities involves inherent risks. I confirm that I am physically fit to participate.</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div id="registrationSuccess" class="registration-success" style="display: none;">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 style="color: var(--success); margin-bottom: 15px;">Registration Successful!</h3>
+                <p>Thank you for registering for <strong id="registeredEventName"></strong>.</p>
+                <p style="margin-top: 10px;">A confirmation email has been sent to <strong id="registeredEmail"></strong>.</p>
+                <p style="margin-top: 15px; background: var(--light); padding: 15px; border-radius: 8px; border-left: 4px solid var(--success);">
+                    <strong>Next Steps:</strong><br>
+                    1. Check your email for registration details<br>
+                    2. Report to the sports ground by 7:30 AM on event day<br>
+                    3. Bring your student ID and sports attire
+                </p>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="submitRegistration">
+                    <i class="fas fa-paper-plane"></i> Submit Registration
+                </button>
+                <button type="button" class="btn-secondary" id="cancelRegistration">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+    <div class="copyright">
+        <p>&copy; <span id="current-year">2026</span> GUSTO Activities Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Function to format date as "Month Day, Year" (e.g., "Feb 3, 2026")
+    function formatDate(date) {
+        const months = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+        ];
+        
+        const month = months[date.getMonth()];
+        const day = date.getDate();
+        const year = date.getFullYear();
+        
+        return `${month} ${day}, ${year}`;
+    }
+    
+    // Function to get tomorrow's date
+    function getTomorrowDate() {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        return tomorrow;
+    }
+    
+    // Update current date and time in header
+    function updateDateTime() {
+        const now = new Date();
+        const currentDateElement = document.getElementById('current-date');
+        const currentYearElement = document.getElementById('current-year');
+        
+        if (currentDateElement) {
+            // Format: "Feb 3, 2026"
+            currentDateElement.textContent = formatDate(now);
+        }
+        
+        if (currentYearElement) {
+            currentYearElement.textContent = now.getFullYear();
+        }
+        
+        // Optional: Add time display
+        const timeString = now.toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit',
+            hour12: true 
+        });
+        
+        // You can also show tomorrow's date if needed
+        const tomorrow = getTomorrowDate();
+        console.log(`Today is: ${formatDate(now)}`);
+        console.log(`Tomorrow is: ${formatDate(tomorrow)}`);
+    }
+    
+    // Update date immediately on page load
+    updateDateTime();
+    
+    // Update date every minute (in case someone keeps the page open past midnight)
+    setInterval(updateDateTime, 60000);
+    
+    // Toggle active state for sidebar navigation
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            document.querySelectorAll('.sidebar-nav a').forEach(item => {
+                item.classList.remove('active');
+            });
+            this.classList.add('active');
+        });
+    });
+    
+    // Simulate live updates for "Happening Now"
+    setInterval(() => {
+        const liveBadge = document.querySelector('.live');
+        if (liveBadge) {
+            // Pulsing effect for live badge
+            liveBadge.style.opacity = liveBadge.style.opacity === '0.7' ? '1' : '0.7';
+        }
+    }, 1000);
+    
+    // Add hover effect to cards
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Event Modal Functionality
+    const addEventBtn = document.getElementById('addEventBtn');
+    const eventModal = document.getElementById('eventModal');
+    const closeModal = document.getElementById('closeModal');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const confirmationModal = document.getElementById('confirmationModal');
+    const understoodBtn = document.getElementById('understoodBtn');
+    
+    // Open modal when plus button is clicked
+    addEventBtn.addEventListener('click', function() {
+        eventModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('eventDate').min = today;
+        
+        // Set default times
+        const now = new Date();
+        const startTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const endTime = `${String((now.getHours() + 2) % 24).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        
+        document.getElementById('startTime').value = startTime;
+        document.getElementById('endTime').value = endTime;
+    });
+    
+    // Close modal functions
+    function closeEventModal() {
+        eventModal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+    
+    closeModal.addEventListener('click', closeEventModal);
+    cancelBtn.addEventListener('click', closeEventModal);
+    
+    // Close modal when clicking outside the form
+    eventModal.addEventListener('click', function(e) {
+        if (e.target === eventModal) {
+            closeEventModal();
+        }
+    });
+    
+    // Function to show admin review confirmation modal
+function showAdminReviewConfirmation(eventData) {
+    const confirmationBody = document.getElementById('confirmationBody');
+    
+    // Format date and time
+    const eventDate = new Date(eventData.date);
+    const formattedDate = formatDate(eventDate);
+    const formattedStartTime = eventData.startTime;
+    const formattedEndTime = eventData.endTime;
+    
+    confirmationBody.innerHTML = `
+        <p style="margin-bottom: 15px; color: var(--primary);">Your event has been submitted successfully and is now pending admin approval.</p>
+        <div class="event-details-box" style="color: var(--dark);">
+            <p style="margin-bottom: 5px; color: var(--primary);"><strong>Event Details:</strong></p>
+            <p style="margin-bottom: 3px;"><strong style="color: var(--primary);">Title:</strong> ${eventData.title}</p>
+            <p style="margin-bottom: 3px;"><strong style="color: var(--primary);">Type:</strong> ${eventData.typeDisplay}</p>
+            <p style="margin-bottom: 3px;"><strong style="color: var(--primary);">Date:</strong> ${formattedDate}</p>
+            <p style="margin-bottom: 3px;"><strong style="color: var(--primary);">Time:</strong> ${formattedStartTime} - ${formattedEndTime}</p>
+            <p style="margin-bottom: 3px;"><strong style="color: var(--primary);">Venue:</strong> ${eventData.venue}</p>
+            <p style="margin-bottom: 3px;"><strong style="color: var(--primary);">Organizer:</strong> ${eventData.organizerDisplay}</p>
+            <p><strong style="color: var(--primary);">Contact Email:</strong> ${eventData.organizerEmail}</p>
+        </div>
+        
+        <div class="review-process-box" style="color: #5a5a5a;">
+            <p style="margin-bottom: 10px; color: var(--primary);"><strong>Review Process:</strong></p>
+            <ol style="margin-left: 20px; margin-bottom: 20px; line-height: 1.8;">
+                <li style="margin-bottom: 10px; padding-left: 5px; color: #424242;">
+                    Your event will be reviewed by the admin team
+                </li>
+                <li style="margin-bottom: 10px; padding-left: 5px; color: #424242;">
+                    You'll receive notification once it's approved or if changes are needed
+                </li>
+                <li style="padding-left: 5px; color: #424242;">
+                    Approved events will appear in the Upcoming Events section
+                </li>
+            </ol>
+            
+            <hr style="border: none; border-top: 1px dashed #ffd54f; margin: 20px 0;">
+            
+            <div style="line-height: 1.8;">
+                <p style="margin-bottom: 10px; color: #424242;">
+                    <strong style="color: var(--primary);">Expected Review Time:</strong> 
+                    <span style="color: #e65100; font-weight: 600;">24-48 hours</span>
+                </p>
+                <p style="color: #424242;">
+                    <strong style="color: var(--primary);">Notification:</strong> 
+                    You will be notified via email about the status of your event.
+                </p>
+            </div>
+        </div>
+    `;
+    
+    confirmationModal.style.display = 'flex';
+}
+    
+    // Function to close confirmation modal and redirect to events page
+    function closeConfirmationModal() {
+        confirmationModal.style.display = 'none';
+        // In a real application, you might want to redirect or refresh the page
+        // For now, we'll just close the modal
+        location.reload(); // Refresh the page to show updated events
+    }
+    
+    // When "Understood" is clicked, close modal and refresh page
+    understoodBtn.addEventListener('click', closeConfirmationModal);
+    
+    // Close confirmation modal when clicking outside
+    confirmationModal.addEventListener('click', function(e) {
+        if (e.target === confirmationModal) {
+            closeConfirmationModal();
+        }
+    });
+    
+    // Event creation form submission - UPDATED FOR ADMIN REVIEW
+    document.getElementById('eventCreationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const eventTitle = document.getElementById('eventTitle').value;
+        const eventType = document.getElementById('eventType').value;
+        const eventTypeDisplay = document.getElementById('eventType').options[document.getElementById('eventType').selectedIndex].text;
+        const description = document.getElementById('eventDescription').value;
+        const eventDate = document.getElementById('eventDate').value;
+        const startTime = document.getElementById('startTime').value;
+        const endTime = document.getElementById('endTime').value;
+        const venue = document.getElementById('eventVenue').value;
+        const organizer = document.getElementById('eventOrganizer').value;
+        const organizerDisplay = document.getElementById('eventOrganizer').options[document.getElementById('eventOrganizer').selectedIndex].text;
+        const organizerEmail = document.getElementById('organizerEmail').value;
+        const maxParticipants = document.getElementById('maxParticipants').value;
+        const registrationDeadline = document.getElementById('registrationDeadline').value;
+        
+        // Validate all required fields
+        if (!eventTitle || !eventType || !description || !eventDate || !startTime || !endTime || !venue || !organizer || !organizerEmail || !maxParticipants || !registrationDeadline) {
+            alert('Please fill in all required fields');
+            return;
+        }
+        
+        // Validate event type is selected
+        if (eventType === "") {
+            alert('Please select an event type');
+            return;
+        }
+        
+        // Validate organizer is selected
+        if (organizer === "") {
+            alert('Please select an organizer');
+            return;
+        }
+        
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(organizerEmail)) {
+            alert('Please enter a valid email address for the organizer');
+            return;
+        }
+        
+        // Validate start time is before end time
+        if (startTime >= endTime) {
+            alert('End time must be after start time');
+            return;
+        }
+        
+        // Validate registration deadline is before event date
+        const eventDateTime = new Date(`${eventDate}T${startTime}`);
+        const regDeadline = new Date(registrationDeadline);
+        
+        if (regDeadline >= eventDateTime) {
+            alert('Registration deadline must be before the event start time');
+            return;
+        }
+        
+        // Create event data object
+        const eventData = {
+            title: eventTitle,
+            type: eventType,
+            typeDisplay: eventTypeDisplay,
+            description: description,
+            date: eventDate,
+            startTime: startTime,
+            endTime: endTime,
+            venue: venue,
+            organizer: organizer,
+            organizerDisplay: organizerDisplay,
+            organizerEmail: organizerEmail,
+            maxParticipants: maxParticipants,
+            registrationDeadline: registrationDeadline,
+            status: 'pending',
+            submittedAt: new Date().toISOString(),
+            id: Date.now().toString() + Math.random().toString(36).substr(2, 9)
+        };
+        
+        // Save to localStorage (for demo purposes)
+        let pendingEvents = JSON.parse(localStorage.getItem('pendingEvents') || '[]');
+        pendingEvents.push(eventData);
+        localStorage.setItem('pendingEvents', JSON.stringify(pendingEvents));
+        
+        // Show admin review confirmation modal
+        showAdminReviewConfirmation(eventData);
+        
+        // Reset form
+        this.reset();
+        closeEventModal();
+        
+        console.log('Event submitted for review:', eventData);
+    });
+    
+    // REGISTRATION MODAL FUNCTIONALITY
+    const registrationModal = document.getElementById('registrationModal');
+    const closeRegistrationModal = document.getElementById('closeRegistrationModal');
+    const cancelRegistration = document.getElementById('cancelRegistration');
+    const registerNowButtons = document.querySelectorAll('.register-now-btn, .register-now-link');
+    
+    // Open registration modal when "Register Now" is clicked
+    registerNowButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const eventName = this.getAttribute('data-event');
+            openRegistrationModal(eventName);
+        });
+    });
+    
+    function openRegistrationModal(eventName) {
+        document.getElementById('eventName').textContent = eventName;
+        document.getElementById('registeredEventName').textContent = eventName;
+        registrationModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Reset form
+        document.getElementById('registrationForm').reset();
+        document.getElementById('registrationFormContent').style.display = 'block';
+        document.getElementById('registrationSuccess').style.display = 'none';
+        document.getElementById('submitRegistration').style.display = 'block';
+        document.getElementById('cancelRegistration').style.display = 'block';
+    }
+    
+    function closeRegistrationModalFunc() {
+        registrationModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    closeRegistrationModal.addEventListener('click', closeRegistrationModalFunc);
+    cancelRegistration.addEventListener('click', closeRegistrationModalFunc);
+    
+    // Close modal when clicking outside the form
+    registrationModal.addEventListener('click', function(e) {
+        if (e.target === registrationModal) {
+            closeRegistrationModalFunc();
+        }
+    });
+    
+    // Registration form submission
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const studentId = document.getElementById('studentId').value;
+        const phone = document.getElementById('phone').value;
+        const department = document.getElementById('department').value;
+        const medicalInfo = document.getElementById('medicalInfo').value;
+        const additionalNotes = document.getElementById('additionalNotes').value;
+        const eventName = document.getElementById('eventName').textContent;
+        
+        // Get selected sports
+        const selectedSports = [];
+        document.querySelectorAll('input[name="sport"]:checked').forEach(checkbox => {
+            selectedSports.push(checkbox.value);
+        });
+        
+        // Validate at least one sport is selected for sports events
+        if (eventName.includes('Sports') && selectedSports.length === 0) {
+            alert('Please select at least one sport to participate in.');
+            return;
+        }
+        
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        
+        // Validate student ID (assuming it should be alphanumeric)
+        if (!studentId.trim()) {
+            alert('Please enter your student ID.');
+            return;
+        }
+        
+        // Show success message
+        document.getElementById('registrationFormContent').style.display = 'none';
+        document.getElementById('registrationSuccess').style.display = 'block';
+        document.getElementById('registeredEmail').textContent = email;
+        document.getElementById('submitRegistration').style.display = 'none';
+        document.getElementById('cancelRegistration').textContent = 'Close';
+        document.getElementById('cancelRegistration').onclick = closeRegistrationModalFunc;
+        
+        // In a real application, you would send this data to a server
+        console.log('Registration submitted:', {
+            event: eventName,
+            fullName: fullName,
+            email: email,
+            studentId: studentId,
+            phone: phone,
+            department: department,
+            sports: selectedSports,
+            medicalInfo: medicalInfo,
+            additionalNotes: additionalNotes,
+            timestamp: new Date().toISOString()
+        });
+        
+        // Change the "Register Now" button to "Registered" for this event
+        registerNowButtons.forEach(button => {
+            if (button.getAttribute('data-event') === eventName) {
+                if (button.classList.contains('status-badge')) {
+                    button.textContent = 'Registered';
+                    button.classList.remove('upcoming');
+                    button.classList.add('registered');
+                    button.style.cursor = 'default';
+                    button.onclick = null;
+                }
+            }
+        });
+        
+        // Simulate adding to "Your Registered Events" section
+        setTimeout(() => {
+            // In a real app, you would update the DOM to add this event to the registered section
+            console.log(`Added "${eventName}" to registered events`);
+        }, 1000);
+    });
+    
+    // Sport option selection styling
+    document.querySelectorAll('.sport-option').forEach(option => {
+        option.addEventListener('click', function() {
+            const checkbox = this.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                this.classList.add('selected');
+            } else {
+                this.classList.remove('selected');
+            }
+        });
+    });
+    
+    // Fix for mobile responsive - adjust sidebar position on window resize
+    window.addEventListener('resize', function() {
+        const header = document.querySelector('.dashboard-header');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+        
+        if (window.innerWidth <= 1024) {
+            // On mobile/tablet, remove fixed positioning
+            sidebar.style.position = 'static';
+            sidebar.style.height = 'auto';
+            mainContent.style.marginLeft = '0';
+        } else {
+            // On desktop, restore fixed positioning
+            sidebar.style.position = 'fixed';
+            sidebar.style.height = `calc(100vh - ${header.offsetHeight}px)`;
+            sidebar.style.top = `${header.offsetHeight}px`;
+            mainContent.style.marginLeft = '250px';
+        }
+    });
+</script>
+
+</body>
+</html>

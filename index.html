@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in to the site | GAMS</title>
+    <link rel="icon" type="image/png" href="logofortab.png">
+    <link rel="apple-touch-icon" href="logofortab.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <style> 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #072c43;
+            --secondary: #072c43; 
+            --accent: #072c43;
+            --light: #f8fafd;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f9ff 0%, #e3f2fd 100%);
+        }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(10, 88, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
+
+        /* LEFT SIDE - LOGIN FORM */
+        .login-left {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 200px;
+            margin: 0 auto 20px;
+        }
+
+        .login-logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        .login-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 45px 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(10, 88, 255, 0.1);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+        }
+
+        .forgot-password {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(10, 88, 255, 0.2);
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(10, 88, 255, 0.3);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .help-section {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .help-section a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .help-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* RIGHT SIDE - WELCOME */
+        .login-right {
+            flex: 1;
+            background: linear-gradient(145deg, var(--primary) 0%, #0a4266 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 400px;
+        }
+
+        .welcome-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .features-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .features-list i {
+            color: var(--accent);
+            font-size: 20px;
+            width: 24px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .login-right {
+                order: -1;
+                padding: 40px 30px;
+                min-height: 300px;
+            }
+            
+            .login-left {
+                padding: 40px 30px;
+            }
+            
+            .welcome-title {
+                font-size: 28px;
+            }
+            
+            .login-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .login-container {
+                border-radius: 15px;
+            }
+            
+            .login-right, .login-left {
+                padding: 30px 20px;
+            }
+            
+            .login-title, .welcome-title {
+                font-size: 24px;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+            
+            .stat-number {
+                font-size: 24px;
+            }
+        }
+
+        /* PASSWORD STRENGTH */
+        .password-strength {
+            height: 4px;
+            background: var(--light-gray);
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .strength-weak {
+            background: var(--danger);
+            width: 25%;
+        }
+
+        .strength-fair {
+            background: var(--warning);
+            width: 50%;
+        }
+
+        .strength-good {
+            background: #17a2b8;
+            width: 75%;
+        }
+
+        .strength-strong {
+            background: var(--success);
+            width: 100%;
+        }
+
+        .password-hint {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* ERROR MESSAGES */
+        .error-message {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .input-group.error input {
+            border-color: var(--danger);
+        }
+
+        .input-group.success input {
+            border-color: var(--success);
+        }
+
+        /* LOADING STATE */
+        .login-button.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .login-button.loading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* ALLOWED USERS MESSAGE */
+        .allowed-users {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 12px 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        
+        .allowed-users-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .allowed-users-list {
+            color: var(--gray);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- LEFT SIDE - LOGIN FORM -->
+        <div class="login-left slide-in">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img src="gams.jpg" alt="GUSTO Logo">
+                </div>
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to your GUSTO Activities account</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username or Email</label>
+                    <div class="input-group" id="usernameGroup">
+                        <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="error-message" id="usernameError">Please enter a valid username or email</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-group" id="passwordGroup">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="passwordStrength"></div>
+                    </div>
+                    <div class="password-hint" id="passwordHint">Password must be at least 8 characters with letters and numbers</div>
+                    <div class="error-message" id="passwordError">Please enter your password</div>
+                </div>
+
+                <div class="remember-forgot">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" id="forgotPassword">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-button" id="loginBtn">
+                    <span>Login</span>
+                </button>
+                
+            </form>
+        </div>
+
+        <!-- RIGHT SIDE - WELCOME CONTENT -->
+        <div class="login-right fade-in">
+            <div class="welcome-content">
+                <h2 class="welcome-title">GUSTO Activities Management System</h2>
+                <p class="welcome-subtitle">
+                    Connect with campus clubs, discover exciting events, and manage your extracurricular activities all in one place. Join thousands of students who are already part of our vibrant campus community.
+                </p>
+                
+                <ul class="features-list">
+                    <li>
+                        
+                        <span>Access all campus clubs & societies</span>
+                    </li>
+                    <li>
+                        
+                        <span>Register for events & workshops</span>
+                    </li>
+                    <li>
+                       
+                        <span>Track your activity participation</span>
+                    </li>
+                    <li>
+                        
+                        <span>Connect with student communities</span>
+                    </li>
+                    <li>
+                        
+                        <span>Receive personalized recommendations</span>
+                    </li>
+                </ul>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Active Clubs</div> 
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Monthly Events</div> 
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">Active Users</div> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+        const usernameGroup = document.getElementById('usernameGroup');
+        const passwordGroup = document.getElementById('passwordGroup');
+        const passwordStrength = document.getElementById('passwordStrength');
+        const passwordHint = document.getElementById('passwordHint');
+        const loginBtn = document.getElementById('loginBtn');
+        const forgotPasswordLink = document.getElementById('forgotPassword');
+        
+        // List of allowed users (username/email and password combinations)
+        const allowedUsers = [
+            { username: "sanwinthte", password: "54321@st" },
+            { username: "paingminkhant", password: "54321@st" },
+            { email: "scarlettsan049@gmail.com", password: "54321@st" }
+        ];
+        
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+            
+            // Update strength bar
+            passwordStrength.className = 'password-strength-bar';
+            
+            if (password.length === 0) {
+                passwordHint.style.display = 'none';
+                return;
+            }
+            
+            passwordHint.style.display = 'block';
+            
+            if (strength <= 2) {
+                passwordStrength.classList.add('strength-weak');
+            } else if (strength === 3) {
+                passwordStrength.classList.add('strength-fair');
+            } else if (strength === 4) {
+                passwordStrength.classList.add('strength-good');
+            } else {
+                passwordStrength.classList.add('strength-strong');
+            }
+        }
+        
+        // Form validation
+        function validateUsername(username) {
+            // Accept any non-empty username
+            return username.length > 0;
+        }
+        
+        function validatePassword(password) {
+            return password.length >= 5;
+        }
+        
+        // Function to check if user is in the allowed list
+        function isUserAllowed(username, password) {
+            // Check for username match
+            const userByUsername = allowedUsers.find(user => 
+                user.username && user.username.toLowerCase() === username.toLowerCase()
+            );
+            
+            // Check for email match
+            const userByEmail = allowedUsers.find(user => 
+                user.email && user.email.toLowerCase() === username.toLowerCase()
+            );
+            
+            const user = userByUsername || userByEmail;
+            
+            if (user && user.password === password) {
+                return { allowed: true };
+            }
+            
+            return { allowed: false, message: 'Invalid username/email or password' };
+        }
+        
+        // Show error function
+        function showError(element, errorElement, message) {
+            element.parentElement.classList.add('error');
+            element.parentElement.classList.remove('success');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        function showSuccess(element, errorElement) {
+            element.parentElement.classList.remove('error');
+            element.parentElement.classList.add('success');
+            errorElement.style.display = 'none';
+        }
+        
+        // Real-time validation
+        usernameInput.addEventListener('input', function() {
+            if (this.value.trim() === '') {
+                usernameGroup.classList.remove('error', 'success');
+                usernameError.style.display = 'none';
+            } else if (validateUsername(this.value)) {
+                showSuccess(this, usernameError);
+            } else {
+                showError(this, usernameError, 'Please enter a valid username or email');
+            }
+        });
+        
+        passwordInput.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+            
+            if (this.value.trim() === '') {
+                passwordGroup.classList.remove('error', 'success');
+                passwordError.style.display = 'none';
+            } else if (validatePassword(this.value)) {
+                showSuccess(this, passwordError);
+            } else {
+                showError(this, passwordError, 'Password must be at least 5 characters');
+            }
+        });
+        
+        // Form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            let isValid = true;
+            
+            // Validate username
+            if (username === '' || !validateUsername(username)) {
+                showError(usernameInput, usernameError, 'Please enter a valid username or email');
+                isValid = false;
+            } else {
+                showSuccess(usernameInput, usernameError);
+            }
+            
+            // Validate password
+            if (password === '' || !validatePassword(password)) {
+                showError(passwordInput, passwordError, 'Please enter your password');
+                isValid = false;
+            } else {
+                showSuccess(passwordInput, passwordError);
+            }
+            
+            if (isValid) {
+                // Show loading state
+                loginBtn.classList.add('loading');
+                loginBtn.innerHTML = '<span>Signing In...</span>';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Check if user is in the allowed list
+                    const userCheck = isUserAllowed(username, password);
+                    
+                    if (userCheck.allowed) {
+                        // Success - redirect to home page
+                        
+                        // Reset button
+                        loginBtn.classList.remove('loading');
+                        loginBtn.innerHTML = '<span>Sign In</span>';
+                        
+                        // Save login state
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('username', username);
+                        
+                        // Redirect to Home page
+                        window.location.href = 'home.html';
+                    } else {
+                        // Failed login - user not allowed
+                        showError(usernameInput, usernameError, 'Invalid username/email or password');
+                        showError(passwordInput, passwordError, 'Invalid username/email or password');
+                        
+                        // Reset button
+                        loginBtn.classList.remove('loading');
+                        loginBtn.innerHTML = '<span>Sign In</span>'; 
+                    }
+                }, 1500);
+            }
+        });
+        
+        // Forgot password handler
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show message for restricted access
+            alert('Password reset is not available for restricted access accounts.\n\nPlease contact the system administrator.');
+        });
+        
+        
+        
+        // Remember me functionality
+        const rememberMe = document.getElementById('rememberMe');
+        
+        // Check if credentials are saved
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUsername = localStorage.getItem('gusto_username');
+            const savedPassword = localStorage.getItem('gusto_password');
+            const remember = localStorage.getItem('gusto_remember') === 'true';
+            
+            if (remember && savedUsername) {
+                usernameInput.value = savedUsername;
+                if (savedPassword) {
+                    passwordInput.value = savedPassword;
+                    checkPasswordStrength(savedPassword);
+                }
+                rememberMe.checked = true;
+                
+                if (validateUsername(savedUsername)) {
+                    showSuccess(usernameInput, usernameError);
+                }
+                if (savedPassword && validatePassword(savedPassword)) {
+                    showSuccess(passwordInput, passwordError);
+                }
+            }
+        });
+        
+        // Update remember me storage
+        rememberMe.addEventListener('change', function() {
+            if (!this.checked) {
+                localStorage.removeItem('gusto_username');
+                localStorage.removeItem('gusto_password');
+                localStorage.removeItem('gusto_remember');
+            }
+        });
+        
+        // Save credentials on successful login
+        loginForm.addEventListener('submit', function(e) {
+            if (rememberMe.checked) {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                // Only save if user is allowed
+                const userCheck = isUserAllowed(username, password);
+                if (userCheck.allowed) {
+                    localStorage.setItem('gusto_username', username);
+                    localStorage.setItem('gusto_password', password);
+                    localStorage.setItem('gusto_remember', 'true');
+                }
+            }
+        });
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl + Enter to submit form
+            if (e.ctrlKey && e.key === 'Enter') {
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+            
+            // Escape to clear form
+            if (e.key === 'Escape') {
+                loginForm.reset();
+                passwordStrength.className = 'password-strength-bar';
+                passwordHint.style.display = 'none';
+                usernameGroup.classList.remove('error', 'success');
+                passwordGroup.classList.remove('error', 'success');
+                usernameError.style.display = 'none';
+                passwordError.style.display = 'none';
+            }
+        });
+        
+        // Add focus effects
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+        
+        
+    </script>
+</body>
+</html>

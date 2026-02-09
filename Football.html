@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Club | GAMS</title>
+    <link rel="icon" type="image/png" href="logofortab.png">
+    <link rel="apple-touch-icon" href="logofortab.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #072c43;
+            --secondary: #072c43;
+            --accent: #072c43;
+            --light: #f8fafd;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --sports-blue: #072c43;
+            --sports-light-blue: #072c43;
+            --sports-dark-blue: #072c43;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 100px; /* Added padding for fixed header */
+        }
+
+        /* FIXED HEADER */
+        .dashboard-header {
+            background: linear-gradient(145deg, var(--primary) 0%, #0a4266 100%);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed; /* Changed to fixed */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 100px;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-left h1 i {
+            color: var(--sports-light-blue);
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .date-info {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* MAIN LAYOUT */
+        .dashboard-container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* FIXED SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 25px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--light-gray);
+            position: fixed; /* Changed to fixed */
+            top: 100px; /* Position below fixed header */
+            left: 0;
+            height: calc(100vh - 100px); /* Full height minus header */
+            overflow-y: auto; /* Allow sidebar to scroll if content is too long */
+            z-index: 999;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            margin-left: 250px; /* Added margin for fixed sidebar */
+            overflow-y: auto;
+            min-height: calc(100vh - 100px); /* Adjust for fixed header */
+        }
+
+        /* SIDEBAR */
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .sidebar-logo img {
+            width: 180px;
+            max-width: 100%;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--light);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--light);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-nav i {
+            width: 24px;
+            text-align: center;
+        }
+
+        /* CLUB DETAIL PAGE SPECIFIC STYLES */
+        .club-header {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .club-hero {
+            background: linear-gradient(rgba(7, 44, 67, 0.9), rgba(7, 44, 67, 0.8)), url('https://i.pinimg.com/1200x/d6/2f/1d/d62f1d9f039f44d7b32eb404c49143ab.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 16px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .club-hero-content {
+            max-width: 800px;
+        }
+
+        .club-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .club-title i {
+            color: var(--sports-light-blue);
+        }
+
+        .club-category {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(10, 88, 255, 0.25);
+            color: white;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border: 2px solid rgba(10, 88, 255, 0.5);
+        }
+
+        .club-tagline {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .club-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .club-stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* BACK BUTTON - UPDATED (SAME AS BASKETBALL PAGE) */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .back-button:hover {
+            background: rgba(7, 44, 67, 0.05);
+            border-color: var(--secondary);
+            transform: translateX(-2px);
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--sports-blue);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .section-content {
+            color: var(--dark);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        /* TWO COLUMN LAYOUT */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* INFO GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .info-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--sports-blue);
+            margin-bottom: 15px;
+        }
+
+        .info-desc {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* TEAM SECTION */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--sports-blue);
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .member-contact {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* TEAMS & DIVISIONS */
+        .team-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .team-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .team-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .team-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--sports-blue);
+            margin-bottom: 10px;
+        }
+
+        .team-card-desc {
+            color: var(--dark);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* SCHEDULE */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .schedule-table th {
+            background: var(--light);
+            color: var(--sports-blue);
+            font-weight: 700;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .schedule-table tr:hover {
+            background: rgba(10, 88, 255, 0.05);
+        }
+
+        .session-type {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .session-type.technical {
+            background: rgba(10, 88, 255, 0.15);
+            color: var(--secondary);
+        }
+
+        .session-type.tactical {
+            background: rgba(0, 123, 255, 0.15);
+            color: #0069d9;
+        }
+
+        .session-type.fitness {
+            background: rgba(23, 162, 184, 0.15);
+            color: #17a2b8;
+        }
+
+        .session-type.practice {
+            background: rgba(108, 117, 125, 0.15);
+            color: var(--gray);
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 180px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 15px rgba(10, 88, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(10, 88, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid var(--light-gray);
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+            border-color: var(--secondary);
+        }
+
+        /* TROPHY DISPLAY */
+        .trophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .trophy-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .trophy-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .trophy-icon {
+            font-size: 40px;
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        .trophy-title {
+            font-weight: 700;
+            color: var(--sports-blue);
+            margin-bottom: 5px;
+        }
+
+        .trophy-year {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* CONTACT DETAIL STYLES (SAME AS BASKETBALL PAGE) */
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .contact-detail:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-icon {
+            color: var(--secondary);
+            font-size: 20px;
+            min-width: 30px;
+            padding-top: 3px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-value {
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .contact-note {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* FOOTER */
+        .dashboard-footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 0 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--sports-light-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section h3 i {
+            font-size: 16px;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 15px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info i {
+            width: 20px;
+            color: var(--sports-light-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--sports-light-blue);
+            transform: translateY(-3px);
+        }
+
+        .quick-links ul {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 12px;
+        }
+
+        .quick-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-links a:hover {
+            color: var(--sports-light-blue);
+            padding-left: 5px;
+        }
+
+        .quick-links i {
+            font-size: 12px;
+            color: var(--sports-light-blue);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+            padding-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                position: static; /* Reset position on mobile */
+                height: auto;
+                top: auto;
+                left: auto;
+            }
+            
+            .main-content {
+                margin-left: 0; /* Remove margin on mobile */
+                margin-top: 0;
+            }
+            
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .sidebar-nav a {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 10px 15px;
+            }
+            
+            .sidebar-nav a:hover,
+            .sidebar-nav a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--secondary);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .club-hero {
+                padding: 30px;
+            }
+            
+            .club-title {
+                font-size: 32px;
+            }
+            
+            .team-cards {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px; /* Adjust for smaller header on mobile */
+            }
+            
+            .dashboard-header {
+                padding: 20px;
+                height: 80px; /* Smaller header on mobile */
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .club-hero {
+                padding: 25px;
+            }
+            
+            .club-title {
+                font-size: 28px;
+            }
+            
+            .club-stats {
+                gap: 20px;
+            }
+            
+            .content-section {
+                padding: 25px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .team-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                padding: 0 15px;
+            }
+            
+            .club-hero {
+                padding: 20px;
+            }
+            
+            .team-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                height: 70px; /* Even smaller on very small screens */
+                padding: 10px 15px;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <p class="welcome-text">Welcome back! Here's what's happening around campus today. Stay connected, stay active, and never miss an event.</p>
+        <div class="date-info">
+            <span><i class="far fa-clock"></i> Today: <span id="current-date">Loading...</span></span>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="dashboard-container">
+    <!-- FIXED SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <img src="gams.jpg" alt="GAMS Logo">
+        </div>
+        
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="Eventspage.html">Events</a></li>
+                <li><a href="Clubspage.html" class="active">Clubs & Societies</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="Feedbackpage.html">Feedback</a></li>
+                <li><a href="QandA.html">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- BACK BUTTON (SAME AS BASKETBALL PAGE) -->
+        <a href="Clubspage.html" class="back-button">
+            Back to All Clubs
+        </a>
+
+        <!-- CLUB HERO SECTION -->
+        <div class="club-header">
+            <div class="club-hero">
+                <div class="club-hero-content">
+                    <h1 class="club-title">GUSTO Football Club</h1>
+                    <p class="club-tagline">
+                        Experience the thrill of the game! Join our competitive teams, improve your skills, and be part of a winning tradition. From beginners to advanced players, there's a place for everyone on our pitch.
+                    </p>
+                    
+                    <div class="club-stats">
+                        <div class="club-stat">
+                            <div class="stat-number">52</div>
+                            <div class="stat-label">Active Players</div>
+                        </div>
+                        <div class="club-stat">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Competitive Teams</div>
+                        </div>
+                        <div class="club-stat">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Trophies Won</div>
+                        </div>
+                        <div class="club-stat">
+                            <div class="stat-number">2015</div>
+                            <div class="stat-label">Established</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TWO COLUMN LAYOUT -->
+        <div class="two-column">
+            <!-- LEFT COLUMN -->
+            <div>
+                <!-- ABOUT CLUB SECTION -->
+                <div class="content-section">
+                    <h3 class="section-title">About Our Club</h3>
+                    <div class="section-content">
+                        <p>
+                            The GUSTO Football Club is the university's premier football organization, founded in 2015 with a mission to promote excellence in football while fostering sportsmanship, teamwork, and healthy competition. We've grown into one of the most successful sports clubs on campus.
+                        </p>
+                        <p>
+                            Our club competes in inter-collegiate tournaments, local leagues, and friendly matches while providing opportunities for players of all skill levels to develop their abilities, stay fit, and enjoy the beautiful game.
+                        </p>
+                        <p>
+                            Whether you're an experienced player aiming for competitive matches or a beginner wanting to learn the basics, our dedicated coaching staff and supportive team environment will help you reach your football potential.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- COACHING STAFF -->
+                <div class="content-section">
+                    <h3 class="section-title">Coaching Staff</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://i.pinimg.com/736x/79/67/e1/7967e18028eb0248a509e22603c6810c.jpg" alt="Head Coach David Wilson" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">David Wilson</h4>
+                                <p class="member-role">Head Coach</p>
+                                <p class="member-contact">UEFA B Licensed | 10+ Years Experience</p>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://i.pinimg.com/736x/86/cb/2b/86cb2b38264c678fb4b38b3767bfdef0.jpg" alt="Club Captain James Rodriguez" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">James Rodriguez</h4>
+                                <p class="member-role">Club Captain</p>
+                                <p class="member-contact">IT | 3th Year</p>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://images.ctfassets.net/qw8ps43tg2ux/16RKKzdJVlVoqcrXU3TkuW/c05b0307f46b7dc5eeeda11e18f9781f/bodybuilding_specialist_mobile_hero_image_2x.jpg" alt="Fitness Coach Maria Sanchez" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">Maria Sanchez</h4>
+                                <p class="member-role">Fitness Coach</p>
+                                <p class="member-contact">Sports Science | Strength & Conditioning</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <img src="https://timeshighereducation.com/campus/sites/default/files/2023-01/Ten%20actions%20to%20improve%20the%20experiences%20of%20Black%20students%20within%20UK%20universities.jpg" alt="Fitness Coach Maria Sanchez" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name"> Will Johnson</h4>
+                                <p class="member-role">Vice Captain</p>
+                                <p class="member-contact">Business | 2th Year</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+                <!-- TRAINING SCHEDULE -->
+                <div class="content-section">
+                    <h3 class="section-title">Weekly Training Schedule</h3>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Session Type</th>
+                                <th>Team</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monday</td>
+                                <td>5:00 PM - 7:00 PM</td>
+                                <td><span class="session-type technical">Technical Training</span></td>
+                                <td>All Teams</td>
+                            </tr>
+                            <tr>
+                                <td>Tuesday</td>
+                                <td>4:30 PM - 6:30 PM</td>
+                                <td><span class="session-type tactical">Tactical Session</span></td>
+                                <td>Competitive Teams</td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td>6:00 PM - 8:00 PM</td>
+                                <td><span class="session-type fitness">Fitness & Conditioning</span></td>
+                                <td>All Teams</td>
+                            </tr>
+                            <tr>
+                                <td>Thursday</td>
+                                <td>5:30 PM - 7:30 PM</td>
+                                <td><span class="session-type practice">Practice Matches</span></td>
+                                <td>All Teams</td>
+                            </tr>
+                            <tr>
+                                <td>Friday</td>
+                                <td>4:00 PM - 6:00 PM</td>
+                                <td><span class="session-type technical">Beginner's Clinic</span></td>
+                                <td>Recreational Team</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 15px; font-size: 14px; color: var(--gray);">
+                        All training sessions held at University Stadium. Bring your own cleats and water bottle.
+                    </p>
+                </div>
+
+                <!-- QUICK INFO -->
+                <div class="content-section">
+                    <h3 class="section-title">Quick Information</h3>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Achievements</h4>
+                            <p class="info-desc">3 League Championships, 2 Tournament Wins, 10+ Local Cups</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Membership</h4>
+                            <p class="info-desc">Open to all students. Tryouts for competitive teams in September.</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Equipment</h4>
+                            <p class="info-desc">Club provides kits, training gear, and some equipment. Cleats required.</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Fees</h4>
+                            <p class="info-desc">300,000 MMK/semester for recreational, 400,000MMK for competitive teams</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+
+        <!-- JOIN OUR CLUB & CONTACT INFORMATION - SEPARATED SECTIONS LIKE BASKETBALL PAGE -->
+        <div class="two-column">
+            <!-- LEFT COLUMN - JOIN OUR CLUB -->
+            <div>
+                <div class="content-section">
+                    <h3 class="section-title">Join Our Club</h3>
+                    <div class="section-content">
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">How to Join</h4>
+                            <div style="background: rgba(10, 88, 255, 0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                                <p><strong>Four Teams Available:</strong></p>
+                                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                                    <li><strong>Varsity Team (Men):</strong> Competitive team for experienced players</li>
+                                    <li><strong>Varsity Team (Women):</strong> Competitive women's team</li>
+                                    <li><strong>Recreational Team:</strong> For casual players of all skill levels</li>
+                                    <li><strong>Development Squad:</strong> For beginners focusing on skill development</li>
+                                </ul>
+                            </div>
+                            
+                            <p><strong>Joining Process:</strong></p>
+                            <ol style="margin-left: 20px; margin-bottom: 20px;">
+                                <li>Attend an orientation session (first Tuesday of each month, 4:30 PM)</li>
+                                <li>Complete the membership form on GAMS</li>
+                                <li>Attend tryouts for competitive teams (held in September)</li>
+                                <li>Pay semester fees (200,000 MMK recreational, 400,000 MMK competitive)</li>
+                                <li>Receive club kit and practice schedule</li>
+                            </ol>
+                            
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--light-gray);">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">Membership Benefits</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Professional coaching from UEFA licensed coaches</li>
+                                <li>Access to University Stadium and training facilities</li>
+                                <li>Club kit and training gear</li>
+                                <li>Participation in tournaments and league matches</li>
+                                <li>Social events and team building activities</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RIGHT COLUMN - CONTACT INFORMATION -->
+            <div>
+                <div class="content-section">
+                    <h3 class="section-title">Contact Information</h3>
+                    <div class="section-content">
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">Club Contact Details</h4>
+                            
+                            <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                                <div class="contact-detail">
+                                    <i class="fas fa-envelope contact-icon"></i>
+                                    <div class="contact-info">
+                                        <p class="contact-title">Email</p>
+                                        <p class="contact-value">footballclub@gusto.edu</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-detail">
+                                    <i class="fas fa-phone contact-icon"></i>
+                                    <div class="contact-info">
+                                        <p class="contact-title">Phone</p>
+                                        <p class="contact-value">+95 9 123 456 793</p>
+                                        <p class="contact-note">(Coach David Wilson)</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-detail">
+                                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                                    <div class="contact-info">
+                                        <p class="contact-title">Location</p>
+                                        <p class="contact-value">University Stadium</p>
+                                        <p class="contact-value">Sports Complex, Field 2</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--light-gray);">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">Office Hours</h4>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>Coach Availability:</strong> Tuesday & Thursday, 2:00 PM - 4:00 PM</li>
+                                <li><strong>Club Office:</strong> Weekdays, 10:00 AM - 4:00 PM</li>
+                                <li><strong>Orientation Sessions:</strong> First Tuesday of each month, 4:30 PM</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="content-section">
+            <h3 class="section-title">Club Gallery</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/f3/c8/95/f3c8957429fcac147bfff3b22e1dc152.jpg" alt="Team celebration">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/1200x/f4/e0/f1/f4e0f149a0a87030b39a85999ae9a904.jpg" alt="Training session">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/70/ca/30/70ca30dc5f4a40e6c5da8312673ffbff.jpg" alt="Match action">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/7f/9f/51/7f9f518fae2b1678e8ec5ea845f7178b.jpg" alt="Trophy presentation">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/08/b6/94/08b6947b3a54dafbed4d5abbea1598d8.jpg" alt="Team win">
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+    <div class="copyright">
+        <p>&copy; <span id="current-year">2026</span> GUSTO Activities Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Function to format date as "Month Day, Year" (e.g., "Feb 3, 2026")
+    function formatDate(date) {
+        const months = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+        ];
+        
+        const month = months[date.getMonth()];
+        const day = date.getDate();
+        const year = date.getFullYear();
+        
+        return `${month} ${day}, ${year}`;
+    }
+    
+    // Update current date and time in header
+    function updateDateTime() {
+        const now = new Date();
+        const currentDateElement = document.getElementById('current-date');
+        const currentYearElement = document.getElementById('current-year');
+        
+        if (currentDateElement) {
+            currentDateElement.textContent = formatDate(now);
+        }
+        
+        if (currentYearElement) {
+            currentYearElement.textContent = now.getFullYear();
+        }
+    }
+    
+    // Update date immediately on page load
+    updateDateTime();
+    
+    // Update date every minute
+    setInterval(updateDateTime, 60000);
+    
+    // Toggle active state for sidebar navigation
+document.querySelectorAll('.sidebar-nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        // Update active class immediately
+        document.querySelectorAll('.sidebar-nav a').forEach(item => {
+            item.classList.remove('active');
+        });
+        this.classList.add('active');
+        
+        // Allow default navigation to happen
+        // Don't prevent default behavior
+    });
+});
+    
+    // Action functions
+    function joinClub() {
+        alert('⚽ Welcome to GUSTO Football Club!\n\nYou have been registered for our next orientation session:\n📅 Date: First Tuesday of next month\n⏰ Time: 4:30 PM\n📍 Location: University Stadium, Field 2\n\nPlease check your email for confirmation and information about tryouts for different teams.');
+        
+        // In a real application, this would submit a form to join the club
+        console.log('User requested to join Football Club');
+    }
+    
+    function contactCoach() {
+        alert('📞 Contacting Coach David Wilson...\n\nEmail: footballclub@gusto.edu\nPhone: +95 9 123 456 793\nOffice Hours: Tuesdays & Thursdays, 2-4 PM\nOffice: Sports Complex, Room 205');
+        
+        // In a real application, this would open a contact form
+        console.log('User requested to contact coach');
+    }
+    
+    function viewTryouts() {
+        alert('🎯 Upcoming Tryouts Schedule:\n\n⚽ Varsity Men\'s Team: September 10-12, 2026\n⚽ Varsity Women\'s Team: September 13-15, 2026\n⚽ Recreational Team: No tryouts required - join anytime!\n⚽ Development Squad: Assessment sessions every Friday\n\nDetailed schedules and requirements are available at the Sports Complex.');
+        
+        // In a real application, this would show a tryout schedule
+        console.log('User requested to view tryout schedule');
+    }
+    
+    // Add hover effect to cards
+    document.querySelectorAll('.info-card, .team-member, .team-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Gallery image click handler
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', function() {
+            alert('⚽ Football Club Gallery\n\nIn a real application, this would open a full-screen image gallery with more photos of matches, training sessions, team events, and trophy celebrations.');
+        });
+    });
+    
+    // Fix for mobile responsive - adjust sidebar position on window resize
+    window.addEventListener('resize', function() {
+        const header = document.querySelector('.dashboard-header');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+        
+        if (window.innerWidth <= 1024) {
+            // On mobile/tablet, remove fixed positioning
+            sidebar.style.position = 'static';
+            sidebar.style.height = 'auto';
+            mainContent.style.marginLeft = '0';
+        } else {
+            // On desktop, restore fixed positioning
+            sidebar.style.position = 'fixed';
+            sidebar.style.height = `calc(100vh - ${header.offsetHeight}px)`;
+            sidebar.style.top = `${header.offsetHeight}px`;
+            mainContent.style.marginLeft = '250px';
+        }
+    });
+    
+    // Initialize on page load
+    window.dispatchEvent(new Event('resize'));
+</script>
+
+</body>
+</html>

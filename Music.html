@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music & Performing Arts Club | GAMS</title>
+    <link rel="icon" type="image/png" href="logofortab.png">
+    <link rel="apple-touch-icon" href="logofortab.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #072c43;
+            --secondary: #072c43;
+            --accent: #072c43;
+            --light: #f8fafd;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        /* FIXED HEADER */
+        .dashboard-header {
+            background: linear-gradient(145deg, var(--primary) 0%, #0a4266 100%);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 100px;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-left h1 i {
+            color: var(--accent);
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .date-info {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* MAIN LAYOUT */
+        .dashboard-container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* FIXED SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 25px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--light-gray);
+            position: fixed;
+            top: 100px;
+            left: 0;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            z-index: 999;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            margin-left: 250px;
+            overflow-y: auto;
+            min-height: calc(100vh - 100px);
+        }
+
+        /* SIDEBAR */
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .sidebar-logo img {
+            width: 180px;
+            max-width: 100%;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--light);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--light);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-nav i {
+            width: 24px;
+            text-align: center;
+        }
+
+        /* CLUB DETAIL PAGE SPECIFIC STYLES */
+        .club-header {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .club-hero {
+            background: linear-gradient(rgba(7, 44, 67, 0.9), rgba(7, 44, 67, 0.8)), url('https://i.pinimg.com/1200x/d1/08/b6/d108b6658c31f5a38c676a4f05cc821f.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 16px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .club-hero-content {
+            max-width: 800px;
+        }
+
+        .club-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .club-title i {
+            color: var(--accent);
+        }
+
+        .club-category {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(10, 88, 255, 0.25);
+            color: white;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border: 2px solid rgba(10, 88, 255, 0.5);
+        }
+
+        .club-tagline {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .club-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .club-stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* SIMPLIFIED BACK BUTTON - LIKE BASKETBALL PAGE */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 13px;
+        }
+
+        .back-button:hover {
+            background: rgba(7, 44, 67, 0.05);
+            border-color: var(--secondary);
+            transform: translateX(-2px);
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .section-content {
+            color: var(--dark);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        /* TWO COLUMN LAYOUT */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* INFO GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .info-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .info-desc {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* TEAM SECTION */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gray);
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .member-contact {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* ENSEMBLE CARDS */
+        .ensemble-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .ensemble-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .ensemble-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .ensemble-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .ensemble-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .ensemble-desc {
+            color: var(--dark);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* SCHEDULE */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .schedule-table th {
+            background: var(--light);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .schedule-table tr:hover {
+            background: rgba(10, 88, 255, 0.05);
+        }
+
+        .rehearsal-type {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .rehearsal-type.choir {
+            background: rgba(10, 88, 255, 0.1);
+            color: var(--secondary);
+        }
+
+        .rehearsal-type.orchestra {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+        }
+
+        .rehearsal-type.dance {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        .rehearsal-type.theater {
+            background: rgba(111, 66, 193, 0.1);
+            color: #6f42c1;
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 180px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 15px rgba(10, 88, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(10, 88, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid var(--light-gray);
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+            border-color: var(--secondary);
+        }
+
+        /* CONTACT DETAIL STYLES */
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .contact-detail:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-icon {
+            color: var(--secondary);
+            font-size: 20px;
+            min-width: 30px;
+            padding-top: 3px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-value {
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .contact-note {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* FOOTER */
+        .dashboard-footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 0 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section h3 i {
+            font-size: 16px;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 15px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .quick-links ul {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 12px;
+        }
+
+        .quick-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .quick-links i {
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+            padding-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                position: static;
+                height: auto;
+                top: auto;
+                left: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                margin-top: 0;
+            }
+            
+            .sidebar-nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .sidebar-nav a {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 10px 15px;
+            }
+            
+            .sidebar-nav a:hover,
+            .sidebar-nav a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--secondary);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .club-hero {
+                padding: 30px;
+            }
+            
+            .club-title {
+                font-size: 32px;
+            }
+            
+            .ensemble-cards {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+            }
+            
+            .dashboard-header {
+                padding: 20px;
+                height: 80px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .club-hero {
+                padding: 25px;
+            }
+            
+            .club-title {
+                font-size: 28px;
+            }
+            
+            .club-stats {
+                gap: 20px;
+            }
+            
+            .content-section {
+                padding: 25px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .ensemble-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                padding: 0 15px;
+            }
+            
+            .club-hero {
+                padding: 20px;
+            }
+            
+            .team-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                height: 70px;
+                padding: 10px 15px;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- FIXED HEADER -->
+<header class="dashboard-header">
+    <div class="header-left">
+        <p class="welcome-text">Welcome back! Here's what's happening around campus today. Stay connected, stay active, and never miss an event.</p>
+        <div class="date-info">
+            <span><i class="far fa-clock"></i> Today: <span id="current-date">Loading...</span></span>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="dashboard-container">
+    <!-- FIXED SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <img src="gams.jpg" alt="GAMS Logo">
+        </div>
+        
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="Eventspage.html">Events</a></li>
+                <li><a href="Clubspage.html" class="active">Clubs & Societies</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="Feedbackpage.html">Feedback</a></li>
+                <li><a href="QandA.html">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- BACK BUTTON - UPDATED TO MATCH BASKETBALL PAGE -->
+        <a href="Clubspage.html" class="back-button">
+            Back to All Clubs
+        </a>
+
+        <!-- CLUB HERO SECTION -->
+        <div class="club-header">
+            <div class="club-hero">
+                <div class="club-hero-content">
+                    <h1 class="club-title">Music & Performing Arts Club</h1>
+                    <p class="club-tagline">
+                        Unleash your creativity through music, dance, theater, and performing arts. Join our vibrant community of artists, performers, and creators for workshops, performances, and artistic exploration.
+                    </p>
+                    
+                    <div class="club-stats">
+                        <div class="club-stat">
+                            <div class="stat-number">68</div>
+                            <div class="stat-label">Active Members</div>
+                        </div>
+                        <div class="club-stat">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Ensembles & Groups</div>
+                        </div>
+                        <div class="club-stat">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Major Productions/Year</div>
+                        </div>
+                        <div class="club-stat">
+                            <div class="stat-number">2016</div>
+                            <div class="stat-label">Established</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TWO COLUMN LAYOUT -->
+        <div class="two-column">
+            <!-- LEFT COLUMN -->
+            <div>
+                <!-- ABOUT CLUB SECTION -->
+                <div class="content-section">
+                    <h3 class="section-title">About Our Club</h3>
+                    <div class="section-content">
+                        <p>
+                            The GUSTO Music & Performing Arts Club is a creative hub where students from all disciplines come together to explore, create, and perform. Founded in 2016, we've grown into one of the largest and most active cultural clubs on campus.
+                        </p>
+                        <p>
+                            Our mission is to provide a supportive environment for artistic expression, foster interdisciplinary collaboration, and bring high-quality performances to the GUSTO community and beyond.
+                        </p>
+                        <p>
+                            We believe that everyone has creative potential, and we welcome students of all skill levels - from complete beginners to experienced performers. Our diverse programming ensures there's something for every artistic interest.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ARTISTIC LEADERSHIP -->
+                <div class="content-section">
+                    <h3 class="section-title">Artistic Leadership</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src=" https://www.stjohns.edu/sites/default/files/styles/760x537/public/2019-11/maria_rodriguez_960x640.jpg?itok=5pk4F1_e" alt="Artistic Director Maria Rodriguez" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">Maria Rodriguez</h4>
+                                <p class="member-role">Artistic Director</p>
+                                <p class="member-contact">Music Professor | 15+ Years Experience</p>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://arizent.brightspotcdn.com/dims4/default/a272b63/2147483647/strip/true/crop/712x464+0+0/resize/740x482!/quality/90/?url=https%3A%2F%2Fsource-media-brightspot.s3.us-east-1.amazonaws.com%2F99%2F0a%2F539e5f4442f1988508c1aea1379f%2Fkim-will-cropped.jpg" alt="Club President Chloe Williams" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">Williams Kim</h4>
+                                <p class="member-role">Club President</p>
+                                <p class="member-contact">Theater Arts | 4th Year</p>
+                            </div>
+                        </div>
+                        
+                        <div class="team-member">
+                            <img src="https://imageio.forbes.com/specials-images/imageserve/5fb492d2b499b1cfd30a53f2/0x0.jpg?format=jpg&crop=1080,1080,x0,y0,safe&height=416&width=416&fit=bounds" alt="Music Coordinator James Kim" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">James Kim</h4>
+                                <p class="member-role">Music Coordinator</p>
+                                <p class="member-contact">Music Composition | 3rd Year</p>
+                            </div>
+                        </div>
+
+                        <div class="team-member">
+                            <img src="https://i.pinimg.com/736x/17/68/cc/1768cc39a5bc1934fd3ce6497a159780.jpg" alt="Artistic Director Maria Rodriguez" class="member-image">
+                            <div class="member-info">
+                                <h4 class="member-name">Kim woo ji</h4>
+                                <p class="member-role">Artistic Director</p>
+                                <p class="member-contact">Music Professor | 5+ Years Experience</p> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div>
+                <!-- REHEARSAL SCHEDULE -->
+                <div class="content-section">
+                    <h3 class="section-title">Weekly Rehearsals</h3>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Ensemble</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monday</td>
+                                <td>5:00 PM - 7:00 PM</td>
+                                <td><span class="rehearsal-type choir">University Choir</span></td>
+                                <td>Music Hall 101</td>
+                            </tr>
+                            <tr>
+                                <td>Tuesday</td>
+                                <td>4:30 PM - 6:30 PM</td>
+                                <td><span class="rehearsal-type orchestra">Chamber Orchestra</span></td>
+                                <td>Orchestra Room</td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td>6:00 PM - 8:00 PM</td>
+                                <td><span class="rehearsal-type dance">Contemporary Dance</span></td>
+                                <td>Dance Studio A</td>
+                            </tr>
+                            <tr>
+                                <td>Thursday</td>
+                                <td>7:00 PM - 9:00 PM</td>
+                                <td><span class="rehearsal-type theater">Theater Workshop</span></td>
+                                <td>Black Box Theater</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 15px; font-size: 14px; color: var(--gray);">
+                        <i class="fas fa-info-circle"></i> Open rehearsals every Friday for newcomers. No audition required for most beginner groups.
+                    </p>
+                </div>
+
+                <!-- QUICK INFO -->
+                <div class="content-section">
+                    <h3 class="section-title">Quick Information</h3>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Achievements</h4>
+                            <p class="info-desc">3 National Arts Awards, Annual Spring Musical, Community Outreach Programs</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Membership</h4>
+                            <p class="info-desc">Open to all students. No prior experience needed for most activities.</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Resources</h4>
+                            <p class="info-desc">Access to practice rooms, instruments, costumes, and technical equipment</p>
+                        </div>
+                        
+                        <div class="info-card">
+                            
+                            <h4 class="info-title">Fees</h4>
+                            <p class="info-desc">Membership fee: (200,000 MMK) 1 Month. Performance materials may have minimal costs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <!-- JOIN & CONTACT - TWO COLUMN LAYOUT LIKE BASKETBALL PAGE -->
+        <div class="two-column">
+            <!-- LEFT COLUMN - JOIN OUR CLUB -->
+            <div>
+                <div class="content-section">
+                    <h3 class="section-title">Join Our Club</h3>
+                    <div class="section-content">
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">How to Join</h4>
+                            <div style="background: rgba(10, 88, 255, 0.05); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                                <p><strong>Multiple Participation Options:</strong></p>
+                                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                                    <li><strong>Performing Member:</strong> Active participation in ensembles and productions</li>
+                                    <li><strong>Technical Member:</strong> Focus on lighting, sound, stage management</li>
+                                    <li><strong>Supporting Member:</strong> Assist with events, promotion, and administration</li>
+                                </ul>
+                            </div>
+                            
+                            <p><strong>Joining Process:</strong></p>
+                            <ol style="margin-left: 20px; margin-bottom: 20px;">
+                                <li>Attend an orientation session (first Monday of each month, 5 PM)</li>
+                                <li>Complete the membership form on GAMS</li>
+                                <li>Audition for specific ensembles (if required)</li>
+                                <li>Attend your first rehearsal or workshop</li>
+                                <li>Get involved in upcoming productions and events</li>
+                            </ol>
+                            
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--light-gray);">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">Membership Benefits</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Access to practice rooms and performance spaces</li>
+                                <li>Professional guidance from faculty and guest artists</li>
+                                <li>Performance opportunities in campus and community events</li>
+                                <li>Discounted tickets to professional performances</li>
+                                <li>Networking with theater companies and arts organizations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RIGHT COLUMN - CONTACT INFORMATION -->
+            <div>
+                <div class="content-section">
+                    <h3 class="section-title">Contact Information</h3>
+                    <div class="section-content">
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">Club Contact Details</h4>
+                            
+                            <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                                <div class="contact-detail">
+                                    <i class="fas fa-envelope contact-icon"></i>
+                                    <div class="contact-info">
+                                        <p class="contact-title">Email</p>
+                                        <p class="contact-value">performingarts@gusto.edu</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-detail">
+                                    <i class="fas fa-phone contact-icon"></i>
+                                    <div class="contact-info">
+                                        <p class="contact-title">Phone</p>
+                                        <p class="contact-value">+95 9 123 456 791</p>
+                                        <p class="contact-note">(Maria Rodriguez)</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="contact-detail">
+                                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                                    <div class="contact-info">
+                                        <p class="contact-title">Location</p>
+                                        <p class="contact-value">Performing Arts Center</p>
+                                        <p class="contact-value">Music Hall, Room 101</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--light-gray);">
+                            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 18px;">Office Hours</h4>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>Director Availability:</strong> Wednesdays, 2:00 PM - 4:00 PM</li>
+                                <li><strong>Club Office:</strong> Weekdays, 10:00 AM - 6:00 PM</li>
+                                <li><strong>Orientation Sessions:</strong> First Monday of each month, 5:00 PM</li>
+                                <li><strong>Open Rehearsals:</strong> Fridays, 4:00 PM - 6:00 PM (all welcome)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- GALLERY -->
+        <div class="content-section">
+            <h3 class="section-title">Club Gallery</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/17/8d/7b/178d7bad7f9991260f619851ac9744e1.jpg" alt="Orchestra performance">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/41/09/d8/4109d8857cd83979e51d659785f1637b.jpg" alt="Theater production">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/a3/79/6e/a3796e8838044c9e93388f1003598347.jpg" alt="Dance rehearsal">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/38/0b/60/380b604258f24b2863d7ff6f313ea21a.jpg" alt="Choir performance">
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+    <div class="copyright">
+        <p>&copy; <span id="current-year">2026</span> GUSTO Activities Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Function to format date as "Month Day, Year" (e.g., "Feb 3, 2026")
+    function formatDate(date) {
+        const months = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+        ];
+        
+        const month = months[date.getMonth()];
+        const day = date.getDate();
+        const year = date.getFullYear();
+        
+        return `${month} ${day}, ${year}`;
+    }
+    
+    // Update current date and time in header
+    function updateDateTime() {
+        const now = new Date();
+        const currentDateElement = document.getElementById('current-date');
+        const currentYearElement = document.getElementById('current-year');
+        
+        if (currentDateElement) {
+            currentDateElement.textContent = formatDate(now);
+        }
+        
+        if (currentYearElement) {
+            currentYearElement.textContent = now.getFullYear();
+        }
+    }
+    
+    // Update date immediately on page load
+    updateDateTime();
+    
+    // Update date every minute
+    setInterval(updateDateTime, 60000);
+    
+    // Toggle active state for sidebar navigation
+document.querySelectorAll('.sidebar-nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        // Update active class immediately
+        document.querySelectorAll('.sidebar-nav a').forEach(item => {
+            item.classList.remove('active');
+        });
+        this.classList.add('active');
+        
+        // Allow default navigation to happen
+        // Don't prevent default behavior
+    });
+});
+    
+    // Action functions
+    function joinClub() {
+        alert('🎭 Welcome to GUSTO Music & Performing Arts Club!\n\nYou have been registered for our next orientation session:\n📅 Date: First Monday of next month\n⏰ Time: 5:00 PM\n📍 Location: Performing Arts Center, Room 101\n\nPlease check your email for confirmation and information about our various ensembles.');
+        
+        // In a real application, this would submit a form to join the club
+        console.log('User requested to join Music & Performing Arts Club');
+    }
+    
+    function contactDirector() {
+        alert('📞 Contacting Maria Rodriguez...\n\nEmail: performingarts@gusto.edu\nPhone: +95 9 123 456 791\nOffice Hours: Wednesdays, 2-4 PM\nOffice: Music Hall, Room 105');
+        
+        // In a real application, this would open a contact form
+        console.log('User requested to contact artistic director');
+    }
+    
+    function viewAuditions() {
+        alert('🎤 Upcoming Auditions & Open Houses:\n\n🎵 University Choir: No audition required\n🎻 Chamber Orchestra: Auditions March 1-3\n🎭 Spring Musical: Auditions February 15-20\n💃 Contemporary Dance: Open house every Friday\n\nDetailed schedules and requirements are available on our club bulletin board and website.');
+        
+        // In a real application, this would show an audition schedule
+        console.log('User requested to view audition schedule');
+    }
+    
+    // Add hover effect to cards
+    document.querySelectorAll('.info-card, .team-member, .ensemble-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Gallery image click handler
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', function() {
+            alert('🎨 Performing Arts Club Gallery\n\nIn a real application, this would open a full-screen image gallery with more photos of performances, rehearsals, and artistic creations.');
+        });
+    });
+    
+    // Fix for mobile responsive - adjust sidebar position on window resize
+    window.addEventListener('resize', function() {
+        const header = document.querySelector('.dashboard-header');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+        
+        if (window.innerWidth <= 1024) {
+            // On mobile/tablet, remove fixed positioning
+            if (sidebar) sidebar.style.position = 'static';
+            if (sidebar) sidebar.style.height = 'auto';
+            if (mainContent) mainContent.style.marginLeft = '0';
+        } else {
+            // On desktop, restore fixed positioning
+            if (sidebar) {
+                sidebar.style.position = 'fixed';
+                sidebar.style.height = `calc(100vh - ${header.offsetHeight}px)`;
+                sidebar.style.top = `${header.offsetHeight}px`;
+            }
+            if (mainContent) mainContent.style.marginLeft = '250px';
+        }
+    });
+    
+    // Initialize on page load
+    window.dispatchEvent(new Event('resize'));
+</script>
+
+</body>
+</html>
